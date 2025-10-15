@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nossa História Luís & Mayarle</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f6fc;
+      color: #333;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      color: #0066cc;
+    }
+    .contador {
+      background: #fff;
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 500px;
+    }
+    .tempo {
+      font-size: 18px;
+      margin: 10px 0;
+    }
+    .destaque {
+      font-size: 22px;
+      font-weight: bold;
+      color: #0066cc;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>❤️ Nossa História ❤️</h1>
+
+  <div class="contador">
+    <h2>⏳ Tempo de Namoro</h2>
+    <div id="namoro"></div>
+  </div>
+
+  <div class="contador">
+    <h2>💍 Tempo de Casamento</h2>
+    <div id="casamento"></div>
+  </div>
+
+  <script>
+    function atualizarContagem() {
+      const agora = new Date();
+
+      const namoroInicio = new Date("2018-12-07T00:00:00");
+      const casamentoInicio = new Date("2021-01-07T00:00:00");
+
+      mostrarContagem("namoro", namoroInicio, agora);
+      mostrarContagem("casamento", casamentoInicio, agora);
+    }
+
+    function mostrarContagem(elementId, inicio, agora) {
+      let diffMs = agora - inicio;
+
+      let segundos = Math.floor(diffMs / 1000);
+      let minutos = Math.floor(segundos / 60);
+      let horas = Math.floor(minutos / 60);
+      let dias = Math.floor(horas / 24);
+      let semanas = Math.floor(dias / 7);
+
+      // cálculo de anos, meses e dias restantes
+      let anos = agora.getFullYear() - inicio.getFullYear();
+      let meses = agora.getMonth() - inicio.getMonth();
+      if (meses < 0 || (meses === 0 && agora.getDate() < inicio.getDate())) {
+        anos--;
+        meses += 12;
+      }
+      let diasRestantes = agora.getDate() - inicio.getDate();
+      if (diasRestantes < 0) {
+        let ultimoDiaMesAnterior = new Date(agora.getFullYear(), agora.getMonth(), 0).getDate();
+        diasRestantes += ultimoDiaMesAnterior;
+        meses--;
+      }
+
+      let html = `
+        <div class="tempo"><span class="destaque">${anos}</span> anos, 
+        <span class="destaque">${meses}</span> meses e 
+        <span class="destaque">${diasRestantes}</span> dias</div>
+
+        <div class="tempo"><span class="destaque">${semanas}</span> semanas</div>
+        <div class="tempo"><span class="destaque">${dias}</span> dias</div>
+        <div class="tempo"><span class="destaque">${horas}</span> horas</div>
+        <div class="tempo"><span class="destaque">${minutos}</span> minutos</div>
+        <div class="tempo"><span class="destaque">${segundos}</span> segundos</div>
+      `;
+
+      document.getElementById(elementId).innerHTML = html;
+    }
+
+    setInterval(atualizarContagem, 1000);
+    atualizarContagem();
+  </script>
+
+</body>
+</html>
